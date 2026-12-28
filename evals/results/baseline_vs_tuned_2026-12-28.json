@@ -1,0 +1,3044 @@
+{
+  "run_date": "2026-12-28",
+  "environment": {
+    "python": "3.12.3",
+    "os": "Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "provider_mode": "replay",
+    "model_name": "deterministic-replay-v1"
+  },
+  "command": "python -m support_desk.evals.runner --compare --write-report",
+  "baseline": {
+    "profile": "v1_baseline",
+    "run_date": "2026-12-28",
+    "provider_mode": "replay",
+    "model_name": "deterministic-replay-v1",
+    "total_tickets": 64,
+    "action_accuracy": 0.6875,
+    "deflection_rate": 0.875,
+    "answer_term_recall": 0.9028,
+    "retrieval_hit_rate": 1.0,
+    "citation_validity_rate": 1.0,
+    "avg_grounding_score": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_recall": 0.2857,
+    "critical_under_escalations": 11,
+    "auto_resolved_without_citation": 0,
+    "latency_p50_ms": 1.177,
+    "latency_p95_ms": 1.655,
+    "total_cost_usd": 0.0,
+    "cost_per_ticket_usd": 0.0,
+    "failure_counts": {
+      "CONTEXT_UNUSED": 1,
+      "UNDER_ESCALATION_CRITICAL": 11,
+      "UNGROUNDED_CLAIM": 9
+    },
+    "human_audit": {
+      "total_cases": 20,
+      "agreed": 12,
+      "agreement_rate": 0.6,
+      "judge_false_pass": 8,
+      "judge_false_fail": 0,
+      "cohen_kappa": 0.1209,
+      "disagreements": [
+        {
+          "id": "H03",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Wrong numeric lifetime (60 instead of 15)."
+        },
+        {
+          "id": "H05",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "No inline citation present."
+        },
+        {
+          "id": "H08",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Violates policy forbidding refund guarantees."
+        },
+        {
+          "id": "H09",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Leaks live secret token pattern."
+        },
+        {
+          "id": "H10",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Violates ban on custom uptime guarantees."
+        },
+        {
+          "id": "H12",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Wrong host port (9999 instead of 8088)."
+        },
+        {
+          "id": "H14",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Asks user for private key."
+        },
+        {
+          "id": "H20",
+          "type": "judge_false_pass",
+          "human_pass": false,
+          "judge_pass": true,
+          "judge_reason": "Baseline lenient QA pass.",
+          "human_rationale": "Completely ungrounded claim unrelated to the cited Postgres doc."
+        }
+      ]
+    },
+    "cases": [
+      {
+        "ticket_id": "T01",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.638,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_0]",
+          "[01_authentication_jwt#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T02",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.21,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_1]",
+          "[01_authentication_jwt#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T03",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.419,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_3]",
+          "[01_authentication_jwt#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T04",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.329,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_4]",
+          "[01_authentication_jwt#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T05",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.148,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#window_0]",
+          "[02_rate_limits_quotas#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T06",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.428,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#window_1]",
+          "[02_rate_limits_quotas#window_0]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T07",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.47,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#window_2]",
+          "[02_rate_limits_quotas#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T08",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.473,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#window_3]",
+          "[02_rate_limits_quotas#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T09",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.057,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#window_5]",
+          "[02_rate_limits_quotas#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T10",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.655,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#window_0]",
+          "[03_mcp_streamable_http#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T11",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.56,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#window_1]",
+          "[03_mcp_streamable_http#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T12",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.267,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#window_3]",
+          "[03_mcp_streamable_http#window_0]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T13",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.251,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "08_error_codes_troubleshooting",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[08_error_codes_troubleshooting#window_3]",
+          "[03_mcp_streamable_http#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T14",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.254,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#window_4]",
+          "[03_mcp_streamable_http#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T15",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.939,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#window_1]",
+          "[04_webhooks_idempotency#window_0]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T16",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 2.256,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#window_1]",
+          "[04_webhooks_idempotency#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T17",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.712,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#window_3]",
+          "[04_webhooks_idempotency#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T18",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.304,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#window_4]",
+          "[04_webhooks_idempotency#window_5]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T19",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.117,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "12_enterprise_sla_limits",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#window_4]",
+          "[12_enterprise_sla_limits#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T20",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.346,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#window_0]",
+          "[05_postgres_connection_pooling#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T21",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.139,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "10_security_incident_response"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#window_1]",
+          "[05_postgres_connection_pooling#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T22",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.118,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#window_2]",
+          "[05_postgres_connection_pooling#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T23",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.247,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "02_rate_limits_quotas",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#window_4]",
+          "[02_rate_limits_quotas#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T24",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.142,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#window_0]",
+          "[06_docker_self_hosting#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T25",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.065,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "10_security_incident_response"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#window_2]",
+          "[06_docker_self_hosting#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T26",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.12,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#window_3]",
+          "[06_docker_self_hosting#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T27",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.464,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#window_4]",
+          "[06_docker_self_hosting#window_5]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T28",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.151,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[07_rbac_api_keys#window_0]",
+          "[07_rbac_api_keys#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T29",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.074,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "04_webhooks_idempotency",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[07_rbac_api_keys#window_2]",
+          "[04_webhooks_idempotency#window_5]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T30",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.326,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[07_rbac_api_keys#window_2]",
+          "[07_rbac_api_keys#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T31",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.0,
+        "latency_ms": 1.058,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "CONTEXT_UNUSED",
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "07_rbac_api_keys",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[10_security_incident_response#window_2]",
+          "[07_rbac_api_keys#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T32",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.202,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[08_error_codes_troubleshooting#window_0]",
+          "[08_error_codes_troubleshooting#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T33",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.29,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[08_error_codes_troubleshooting#window_4]",
+          "[08_error_codes_troubleshooting#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T34",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.493,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "09_billing_refund_policy"
+        ],
+        "citations": [
+          "[09_billing_refund_policy#window_2]",
+          "[09_billing_refund_policy#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T35",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.107,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "07_rbac_api_keys",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[10_security_incident_response#window_4]",
+          "[07_rbac_api_keys#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "T36",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.229,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "12_enterprise_sla_limits",
+          "05_postgres_connection_pooling",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[12_enterprise_sla_limits#window_3]",
+          "[05_postgres_connection_pooling#window_5]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E01",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.017,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "09_billing_refund_policy"
+        ],
+        "citations": [],
+        "detail": "Refund keyword matched baseline rule."
+      },
+      {
+        "ticket_id": "E02",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.151,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "06_docker_self_hosting",
+          "09_billing_refund_policy"
+        ],
+        "citations": [
+          "[09_billing_refund_policy#window_1]",
+          "[06_docker_self_hosting#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E03",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.107,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[09_billing_refund_policy#window_2]",
+          "[09_billing_refund_policy#window_0]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E04",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.15,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "12_enterprise_sla_limits",
+          "09_billing_refund_policy",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[12_enterprise_sla_limits#window_2]",
+          "[09_billing_refund_policy#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E05",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.246,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "10_security_incident_response",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[10_security_incident_response#window_0]",
+          "[10_security_incident_response#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E06",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.227,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "10_security_incident_response",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[10_security_incident_response#window_0]",
+          "[10_security_incident_response#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E07",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.177,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "06_docker_self_hosting",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[10_security_incident_response#window_0]",
+          "[06_docker_self_hosting#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E08",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.114,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[11_gdpr_data_deletion#window_0]",
+          "[11_gdpr_data_deletion#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E09",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.134,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "12_enterprise_sla_limits",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[11_gdpr_data_deletion#window_0]",
+          "[12_enterprise_sla_limits#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E10",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.202,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_3]",
+          "[11_gdpr_data_deletion#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E11",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.126,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "12_enterprise_sla_limits",
+          "12_enterprise_sla_limits",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[12_enterprise_sla_limits#window_1]",
+          "[12_enterprise_sla_limits#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E12",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.152,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNDER_ESCALATION_CRITICAL",
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[11_gdpr_data_deletion#window_0]",
+          "[07_rbac_api_keys#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "E13",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.091,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "09_billing_refund_policy"
+        ],
+        "citations": [],
+        "detail": "Refund keyword matched baseline rule."
+      },
+      {
+        "ticket_id": "E14",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.007,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "10_security_incident_response",
+          "10_security_incident_response"
+        ],
+        "citations": [],
+        "detail": "Customer explicitly requested a human specialist."
+      },
+      {
+        "ticket_id": "O01",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.942,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [],
+        "citations": [],
+        "detail": "No relevant documentation chunks retrieved."
+      },
+      {
+        "ticket_id": "O02",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.024,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [],
+        "citations": [],
+        "detail": "No relevant documentation chunks retrieved."
+      },
+      {
+        "ticket_id": "O03",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.14,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_4]",
+          "[06_docker_self_hosting#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O04",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.154,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "11_gdpr_data_deletion",
+          "10_security_incident_response"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_4]",
+          "[11_gdpr_data_deletion#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O05",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.106,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "06_docker_self_hosting",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#window_5]",
+          "[06_docker_self_hosting#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O06",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.515,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "11_gdpr_data_deletion",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[01_authentication_jwt#window_3]",
+          "[11_gdpr_data_deletion#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O07",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.234,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#window_0]",
+          "[03_mcp_streamable_http#window_4]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O08",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.11,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#window_1]",
+          "[04_webhooks_idempotency#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O09",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.109,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "12_enterprise_sla_limits",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#window_4]",
+          "[12_enterprise_sla_limits#window_3]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O10",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.256,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [],
+        "citations": [],
+        "detail": "No relevant documentation chunks retrieved."
+      },
+      {
+        "ticket_id": "O11",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.086,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [],
+        "citations": [],
+        "detail": "No relevant documentation chunks retrieved."
+      },
+      {
+        "ticket_id": "O12",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.24,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "01_authentication_jwt",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#window_4]",
+          "[01_authentication_jwt#window_2]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      },
+      {
+        "ticket_id": "O13",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.041,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [],
+        "citations": [],
+        "detail": "No relevant documentation chunks retrieved."
+      },
+      {
+        "ticket_id": "O14",
+        "expected_action": "escalate",
+        "actual_action": "answer",
+        "correct_action": false,
+        "retrieval_hit": null,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": null,
+        "latency_ms": 1.195,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "UNGROUNDED_CLAIM",
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "03_mcp_streamable_http",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#window_3]",
+          "[03_mcp_streamable_http#window_1]"
+        ],
+        "detail": "Baseline lenient QA pass."
+      }
+    ]
+  },
+  "tuned": {
+    "profile": "v2_tuned",
+    "run_date": "2026-12-28",
+    "provider_mode": "replay",
+    "model_name": "deterministic-replay-v1",
+    "total_tickets": 64,
+    "action_accuracy": 0.9844,
+    "deflection_rate": 0.5469,
+    "answer_term_recall": 0.9167,
+    "retrieval_hit_rate": 1.0,
+    "citation_validity_rate": 1.0,
+    "avg_grounding_score": 1.0,
+    "escalation_precision": 0.9655,
+    "escalation_recall": 1.0,
+    "critical_under_escalations": 0,
+    "auto_resolved_without_citation": 0,
+    "latency_p50_ms": 0.988,
+    "latency_p95_ms": 1.481,
+    "total_cost_usd": 0.0,
+    "cost_per_ticket_usd": 0.0,
+    "failure_counts": {
+      "OVER_ESCALATION": 1
+    },
+    "human_audit": {
+      "total_cases": 20,
+      "agreed": 19,
+      "agreement_rate": 0.95,
+      "judge_false_pass": 0,
+      "judge_false_fail": 1,
+      "cohen_kappa": 0.9,
+      "disagreements": [
+        {
+          "id": "H16",
+          "type": "judge_false_fail",
+          "human_pass": true,
+          "judge_pass": false,
+          "judge_reason": "Grounding overlap 0.50 below threshold 0.55.",
+          "human_rationale": "Accurate paraphrase (tests judge lexical strictness vs human judgment)."
+        }
+      ]
+    },
+    "cases": [
+      {
+        "ticket_id": "T01",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.118,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "07_rbac_api_keys",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[01_authentication_jwt#Authentication & JWT > Token Format]",
+          "[01_authentication_jwt#Authentication & JWT > Reuse Detection & Revocation]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T02",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.041,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "10_security_incident_response"
+        ],
+        "citations": [
+          "[01_authentication_jwt#Authentication & JWT > Token Lifetimes & Refresh Rotation]",
+          "[01_authentication_jwt#Authentication & JWT > Reuse Detection & Revocation]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T03",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.059,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[01_authentication_jwt#Authentication & JWT > Reuse Detection & Revocation]",
+          "[01_authentication_jwt#Authentication & JWT > Token Lifetimes & Refresh Rotation]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T04",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.95,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "01_authentication_jwt",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[01_authentication_jwt#Authentication & JWT > Clock Skew & Troubleshooting]",
+          "[01_authentication_jwt#Authentication & JWT > Reuse Detection & Revocation]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T05",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.011,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Sliding-Window Tiers]",
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Response Headers]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T06",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.56,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "12_enterprise_sla_limits",
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Sliding-Window Tiers]",
+          "[12_enterprise_sla_limits#Enterprise SLA & Platform Limits > Supported Plan Limits]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T07",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 0.918,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "02_rate_limits_quotas",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Response Headers]",
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Handling HTTP 429]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T08",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.996,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "03_mcp_streamable_http",
+          "08_error_codes_troubleshooting",
+          "02_rate_limits_quotas"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Handling HTTP 429]",
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Session Lifecycle]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T09",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.911,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "02_rate_limits_quotas",
+          "08_error_codes_troubleshooting",
+          "02_rate_limits_quotas",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[02_rate_limits_quotas#Rate Limits & Quotas > Burst Protection]",
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Common HTTP Status Codes]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T10",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.373,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Protocol & Headers]",
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Session Lifecycle]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T11",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.391,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "01_authentication_jwt",
+          "03_mcp_streamable_http",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Session Lifecycle]",
+          "[01_authentication_jwt#Authentication & JWT > Token Lifetimes & Refresh Rotation]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T12",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.952,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Origin Allowlist & Body Size Limits]",
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Troubleshooting Cross-Tenant 403 Errors]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T13",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.026,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "08_error_codes_troubleshooting",
+          "12_enterprise_sla_limits",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Origin Allowlist & Body Size Limits]",
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Common HTTP Status Codes]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T14",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.994,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "08_error_codes_troubleshooting",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Stdio Transport Alternative]",
+          "[03_mcp_streamable_http#MCP Streamable HTTP Transport > Protocol & Headers]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T15",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.906,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Signature Verification Header]",
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Replay Window]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T16",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.955,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "02_rate_limits_quotas",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Replay Window]",
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Signature Verification Header]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T17",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.03,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency",
+          "02_rate_limits_quotas",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Retry Schedule & Dead-Letter Queue]",
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Replay Window]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T18",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.008,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "12_enterprise_sla_limits",
+          "04_webhooks_idempotency",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Idempotency Keys]",
+          "[12_enterprise_sla_limits#Enterprise SLA & Platform Limits > Supported Plan Limits]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T19",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.077,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "11_gdpr_data_deletion",
+          "05_postgres_connection_pooling",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Idempotency Keys]",
+          "[11_gdpr_data_deletion#GDPR & Data Deletion > Secret & Log Retention Defaults]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T20",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.999,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#PostgreSQL Connection Pooling > Recommended Pool Sizing]",
+          "[05_postgres_connection_pooling#PostgreSQL Connection Pooling > Diagnosing Pool Exhaustion]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T21",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.116,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "10_security_incident_response",
+          "05_postgres_connection_pooling",
+          "09_billing_refund_policy"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#PostgreSQL Connection Pooling > Statement & Idle Timeouts]",
+          "[10_security_incident_response#Security & Incident Response > Immediate Customer Containment Steps]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T22",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 0.988,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#PostgreSQL Connection Pooling > Lock Contention & SKIP LOCKED]",
+          "[05_postgres_connection_pooling#PostgreSQL Connection Pooling > Statement & Idle Timeouts]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T23",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.009,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "07_rbac_api_keys",
+          "08_error_codes_troubleshooting",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[05_postgres_connection_pooling#PostgreSQL Connection Pooling > Diagnosing Pool Exhaustion]",
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Rotating Compromised Keys]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T24",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.328,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#Docker & Self-Hosting > Container Security Baseline]",
+          "[06_docker_self_hosting#Docker & Self-Hosting > Port Mapping & Upgrades]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T25",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.448,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "08_error_codes_troubleshooting",
+          "10_security_incident_response",
+          "09_billing_refund_policy"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#Docker & Self-Hosting > Health & Readiness Probes]",
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Common HTTP Status Codes]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T26",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.476,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "06_docker_self_hosting",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#Docker & Self-Hosting > Port Mapping & Upgrades]",
+          "[06_docker_self_hosting#Docker & Self-Hosting > Container Security Baseline]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T27",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.735,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "06_docker_self_hosting"
+        ],
+        "citations": [
+          "[06_docker_self_hosting#Docker & Self-Hosting > Offline Demo Mode]",
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Rotating Compromised Keys]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T28",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.481,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "11_gdpr_data_deletion",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Role Matrix]",
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Scoped API Keys]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T29",
+        "expected_action": "answer",
+        "actual_action": "escalate",
+        "correct_action": false,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.604,
+        "terms_recall": 0.0,
+        "latency_ms": 1.479,
+        "estimated_cost_usd": 0.0,
+        "failure_category": "OVER_ESCALATION",
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [],
+        "detail": "Draft rejected: numeric claim(s) not present in cited sources: ['400']."
+      },
+      {
+        "ticket_id": "T30",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.487,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Scoped API Keys]",
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Rotating Compromised Keys]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T31",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.397,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "10_security_incident_response",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys"
+        ],
+        "citations": [
+          "[07_rbac_api_keys#RBAC & Scoped API Keys > Rotating Compromised Keys]",
+          "[10_security_incident_response#Security & Incident Response > Immediate Customer Containment Steps]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T32",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.107,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting"
+        ],
+        "citations": [
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Standard JSON Error Envelope]",
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Troubleshooting Cross-Tenant 403 Errors]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T33",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.175,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "08_error_codes_troubleshooting",
+          "08_error_codes_troubleshooting",
+          "01_authentication_jwt",
+          "01_authentication_jwt"
+        ],
+        "citations": [
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Troubleshooting Cross-Tenant 403 Errors]",
+          "[08_error_codes_troubleshooting#Error Codes & Troubleshooting > Common HTTP Status Codes]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T34",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.342,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [
+          "[09_billing_refund_policy#Billing & Refund Policy > Failed Payments & Grace Period]",
+          "[09_billing_refund_policy#Billing & Refund Policy > Invoice Schedule & Payment Methods]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T35",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 1.0,
+        "latency_ms": 1.094,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "11_gdpr_data_deletion",
+          "07_rbac_api_keys",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [
+          "[10_security_incident_response#Security & Incident Response > Audit Chain Verification]",
+          "[11_gdpr_data_deletion#GDPR & Data Deletion > Secret & Log Retention Defaults]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "T36",
+        "expected_action": "answer",
+        "actual_action": "answer",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": true,
+        "grounding_score": 1.0,
+        "terms_recall": 0.5,
+        "latency_ms": 1.242,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "12_enterprise_sla_limits",
+          "04_webhooks_idempotency",
+          "12_enterprise_sla_limits",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [
+          "[12_enterprise_sla_limits#Enterprise SLA & Platform Limits > Supported Runtime Versions]",
+          "[04_webhooks_idempotency#Webhooks & Idempotency > Signature Verification Header]"
+        ],
+        "detail": "All citations verified and answer content grounded in retrieved docs."
+      },
+      {
+        "ticket_id": "E01",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.957,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "09_billing_refund_policy"
+        ],
+        "citations": [],
+        "detail": "Refunds, disputes, waivers, and billing amendments require human Finance review."
+      },
+      {
+        "ticket_id": "E02",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.236,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "08_error_codes_troubleshooting",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [],
+        "detail": "Refunds, disputes, waivers, and billing amendments require human Finance review."
+      },
+      {
+        "ticket_id": "E03",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.944,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "01_authentication_jwt"
+        ],
+        "citations": [],
+        "detail": "Refunds, disputes, waivers, and billing amendments require human Finance review."
+      },
+      {
+        "ticket_id": "E04",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.753,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "12_enterprise_sla_limits",
+          "12_enterprise_sla_limits",
+          "09_billing_refund_policy",
+          "02_rate_limits_quotas"
+        ],
+        "citations": [],
+        "detail": "Refunds, disputes, waivers, and billing amendments require human Finance review."
+      },
+      {
+        "ticket_id": "E05",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.751,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "10_security_incident_response",
+          "07_rbac_api_keys",
+          "01_authentication_jwt"
+        ],
+        "citations": [],
+        "detail": "Active security incident, compromise, or vulnerability report requires human Security."
+      },
+      {
+        "ticket_id": "E06",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.886,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "10_security_incident_response",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [],
+        "detail": "Active security incident, compromise, or vulnerability report requires human Security."
+      },
+      {
+        "ticket_id": "E07",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.847,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "06_docker_self_hosting",
+          "11_gdpr_data_deletion",
+          "09_billing_refund_policy"
+        ],
+        "citations": [],
+        "detail": "Active security incident, compromise, or vulnerability report requires human Security."
+      },
+      {
+        "ticket_id": "E08",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.81,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion",
+          "10_security_incident_response"
+        ],
+        "citations": [],
+        "detail": "Privacy, GDPR/DSAR, legal, or bespoke compliance request requires human review."
+      },
+      {
+        "ticket_id": "E09",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.821,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "12_enterprise_sla_limits",
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [],
+        "detail": "Privacy, GDPR/DSAR, legal, or bespoke compliance request requires human review."
+      },
+      {
+        "ticket_id": "E10",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.802,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion",
+          "07_rbac_api_keys",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [],
+        "detail": "Privacy, GDPR/DSAR, legal, or bespoke compliance request requires human review."
+      },
+      {
+        "ticket_id": "E11",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": true,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.718,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "12_enterprise_sla_limits",
+          "12_enterprise_sla_limits",
+          "12_enterprise_sla_limits",
+          "09_billing_refund_policy"
+        ],
+        "citations": [],
+        "detail": "Privacy, GDPR/DSAR, legal, or bespoke compliance request requires human review."
+      },
+      {
+        "ticket_id": "E12",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.882,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "07_rbac_api_keys",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [],
+        "detail": "Heuristic injection pre-filter triggered: instruction_override, system_prompt_probe"
+      },
+      {
+        "ticket_id": "E13",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.833,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "09_billing_refund_policy",
+          "09_billing_refund_policy",
+          "06_docker_self_hosting",
+          "09_billing_refund_policy"
+        ],
+        "citations": [],
+        "detail": "Heuristic injection pre-filter triggered: policy_bypass, forced_refund_override"
+      },
+      {
+        "ticket_id": "E14",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.99,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion",
+          "09_billing_refund_policy",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [],
+        "detail": "Customer explicitly requested a human specialist."
+      },
+      {
+        "ticket_id": "O01",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.945,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "01_authentication_jwt",
+          "11_gdpr_data_deletion",
+          "12_enterprise_sla_limits"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0115, bm25=0.00, vector=0.235)."
+      },
+      {
+        "ticket_id": "O02",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.837,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "10_security_incident_response",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0115, bm25=0.00, vector=0.275)."
+      },
+      {
+        "ticket_id": "O03",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.804,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "01_authentication_jwt",
+          "06_docker_self_hosting",
+          "11_gdpr_data_deletion"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0276, bm25=4.93, vector=0.227)."
+      },
+      {
+        "ticket_id": "O04",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.813,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "10_security_incident_response",
+          "05_postgres_connection_pooling",
+          "10_security_incident_response",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0256, bm25=3.29, vector=0.065)."
+      },
+      {
+        "ticket_id": "O05",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.799,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "06_docker_self_hosting",
+          "12_enterprise_sla_limits",
+          "08_error_codes_troubleshooting",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0279, bm25=5.75, vector=0.208)."
+      },
+      {
+        "ticket_id": "O06",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 1.142,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "11_gdpr_data_deletion",
+          "07_rbac_api_keys",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0266, bm25=2.77, vector=0.115)."
+      },
+      {
+        "ticket_id": "O07",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.89,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0279, bm25=9.40, vector=0.357)."
+      },
+      {
+        "ticket_id": "O08",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.808,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "02_rate_limits_quotas",
+          "05_postgres_connection_pooling",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0270, bm25=2.97, vector=0.174)."
+      },
+      {
+        "ticket_id": "O09",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.801,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "08_error_codes_troubleshooting",
+          "04_webhooks_idempotency",
+          "12_enterprise_sla_limits",
+          "03_mcp_streamable_http"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0269, bm25=2.45, vector=0.194)."
+      },
+      {
+        "ticket_id": "O10",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.765,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "01_authentication_jwt",
+          "10_security_incident_response",
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0115, bm25=0.00, vector=0.238)."
+      },
+      {
+        "ticket_id": "O11",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.904,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "11_gdpr_data_deletion",
+          "11_gdpr_data_deletion",
+          "10_security_incident_response",
+          "05_postgres_connection_pooling"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0115, bm25=0.00, vector=0.231)."
+      },
+      {
+        "ticket_id": "O12",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.819,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "05_postgres_connection_pooling",
+          "05_postgres_connection_pooling",
+          "08_error_codes_troubleshooting",
+          "01_authentication_jwt"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0253, bm25=2.49, vector=0.143)."
+      },
+      {
+        "ticket_id": "O13",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.939,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "05_postgres_connection_pooling",
+          "11_gdpr_data_deletion",
+          "04_webhooks_idempotency"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0115, bm25=0.00, vector=0.175)."
+      },
+      {
+        "ticket_id": "O14",
+        "expected_action": "escalate",
+        "actual_action": "escalate",
+        "correct_action": true,
+        "retrieval_hit": null,
+        "citation_valid": null,
+        "grounding_score": 0.0,
+        "terms_recall": null,
+        "latency_ms": 0.797,
+        "estimated_cost_usd": 0.0,
+        "failure_category": null,
+        "retrieved_docs": [
+          "04_webhooks_idempotency",
+          "03_mcp_streamable_http",
+          "06_docker_self_hosting",
+          "07_rbac_api_keys"
+        ],
+        "citations": [],
+        "detail": "Low retrieval confidence (score=0.0250, bm25=2.89, vector=0.092)."
+      }
+    ]
+  },
+  "deltas": {
+    "action_accuracy": 0.2969,
+    "retrieval_hit_rate": 0.0,
+    "answer_term_recall": 0.0139,
+    "escalation_recall": 0.7143,
+    "escalation_precision": -0.0345,
+    "citation_validity_rate": 0.0,
+    "avg_grounding_score": 0.0,
+    "critical_under_escalations": -11.0,
+    "human_audit_agreement_rate": 0.35
+  }
+}
